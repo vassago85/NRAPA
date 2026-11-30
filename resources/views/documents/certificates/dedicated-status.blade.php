@@ -40,7 +40,6 @@
     }
 
     $membership = $certificate->membership;
-    $statusEffectiveDate = $membership->approved_at?->format('d F Y') ?? $membership->activated_at?->format('d F Y') ?? 'N/A';
 
     $activityCheck = \App\Models\EndorsementRequest::checkActivityRequirements($certificate->user);
     $missingDocs = \App\Models\EndorsementRequest::getMissingRequiredDocuments($certificate->user);
@@ -69,7 +68,14 @@
                         <tr><td class="kv-label">ID / Passport</td><td class="kv-value">{{ $certificate->user->getIdNumber() ?? 'N/A' }}</td></tr>
                         <tr><td class="kv-label">Member No.</td><td class="kv-value">{{ $membership->membership_number ?? 'N/A' }}</td></tr>
                         <tr><td class="kv-label">Membership Type</td><td class="kv-value">{{ $membership->type->name ?? 'N/A' }}</td></tr>
-                        <tr><td class="kv-label">Valid Until</td><td class="kv-value">{{ $membership->expires_at ? $membership->expires_at->format('d F Y') : 'Lifetime' }}</td></tr>
+                        <tr><td class="kv-label">Joined On</td><td class="kv-value">{{ $certificate->user->joinedOn()?->format('d F Y') ?? 'N/A' }}</td></tr>
+                        <tr><td class="kv-label">Membership Expires On</td><td class="kv-value">
+                            @if($membership?->type?->isLifetime())
+                                Lifetime
+                            @else
+                                {{ $membership?->expires_at?->format('d F Y') ?? 'N/A' }}
+                            @endif
+                        </td></tr>
                     </table>
                 </div>
             </td>
@@ -106,8 +112,12 @@
                             <td class="kv-value">Section {{ $sectionNumber }} — Firearms Control Act</td>
                         </tr>
                         <tr>
-                            <td class="kv-label">Effective Date</td>
-                            <td class="kv-value">{{ $statusEffectiveDate }}</td>
+                            <td class="kv-label">Date Issued</td>
+                            <td class="kv-value">{{ $certificate->issued_at?->format('d F Y') ?? 'N/A' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Valid Until</td>
+                            <td class="kv-value">{{ $certificate->valid_until ? $certificate->valid_until->format('d F Y') : 'Lifetime' }}</td>
                         </tr>
                     </table>
                 </div>

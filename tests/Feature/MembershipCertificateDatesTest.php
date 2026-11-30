@@ -261,6 +261,79 @@ test('good-standing certificate template shows Lifetime instead of an expiry dat
 });
 
 // ---------------------------------------------------------------------------
+// dedicated-status template dates (match membership certificate labels/format)
+// ---------------------------------------------------------------------------
+
+test('dedicated-status certificate template renders the same date rows as the membership certificate', function () {
+    $user = makeUser();
+    $type = makeLifetimeType();
+    $type->update([
+        'name' => 'Lifetime Membership',
+        'dedicated_type' => 'sport',
+        'allows_dedicated_status' => true,
+    ]);
+
+    $joinDate = now()->subYears(2)->startOfDay();
+    $issuedAt = now()->startOfDay();
+    $validUntil = now()->addYear()->startOfDay();
+
+    $membership = makeMembershipRow(
+        $user,
+        $type,
+        appliedAt: $joinDate,
+        activatedAt: $joinDate,
+        expiresAt: null,
+    );
+    $membership->update(['membership_number' => 'NRAPA-01026']);
+
+    $certType = CertificateType::create([
+        'slug' => 'dedicated-sport-certificate',
+        'name' => 'Dedicated Sports Person Certificate',
+        'description' => 'Test',
+        'template' => 'documents.certificates.dedicated-status',
+        'validity_months' => 12,
+        'is_active' => true,
+        'sort_order' => 2,
+    ]);
+
+    $certificate = Certificate::create([
+        'user_id' => $user->id,
+        'membership_id' => $membership->id,
+        'certificate_type_id' => $certType->id,
+        'issued_by' => $user->id,
+        'issued_at' => $issuedAt,
+        'valid_from' => $issuedAt,
+        'valid_until' => $validUntil,
+        'signatory_name' => 'Test Signatory',
+        'signatory_title' => 'Chairperson',
+    ]);
+
+    $certificate->loadMissing(['user', 'membership.type', 'certificateType']);
+
+    $html = View::make('documents.certificates.dedicated-status', [
+        'certificate' => $certificate,
+        'user' => $certificate->user,
+        'membership' => $certificate->membership,
+        'certificateType' => $certificate->certificateType,
+        'logo_url' => '',
+    ])->render();
+
+    expect($html)->toContain('Joined On');
+    expect($html)->toContain($joinDate->format('d F Y'));
+
+    expect($html)->toContain('Membership Expires On');
+    expect($html)->toContain('Lifetime');
+
+    expect($html)->toContain('Date Issued');
+    expect($html)->toContain($issuedAt->format('d F Y'));
+
+    expect($html)->toContain('Valid Until');
+    expect($html)->toContain($validUntil->format('d F Y'));
+
+    expect($html)->not->toContain('Effective Date');
+});
+
+// ---------------------------------------------------------------------------
 // nrapa:regenerate-membership-certificates command
 // ---------------------------------------------------------------------------
 
