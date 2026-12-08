@@ -234,6 +234,8 @@
     </head>
     <body class="min-h-screen antialiased text-white">
 
+        @include('partials.holiday-notice')
+
         {{-- Header --}}
         <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 50;">
             <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">

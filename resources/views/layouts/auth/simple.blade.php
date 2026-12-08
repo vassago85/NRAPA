@@ -15,6 +15,7 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-nrapa-blue-light dark:bg-zinc-900 antialiased">
+        @include('partials.holiday-notice')
         <div class="flex min-h-screen flex-col items-center justify-center p-6">
             <div class="w-full max-w-sm">
                 <a href="{{ route('home') }}" class="flex flex-col items-center gap-3 font-medium mb-8" wire:navigate>
