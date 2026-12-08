@@ -237,7 +237,7 @@
         @include('partials.holiday-notice')
 
         {{-- Header --}}
-        <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 50;">
+        <header style="position: absolute; top: var(--holiday-notice-height, 0px); left: 0; right: 0; z-index: 50;">
             <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
                 <div style="display: flex; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
                     {{-- Left: Logo --}}
