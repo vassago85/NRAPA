@@ -41,7 +41,19 @@
         @keydown.escape.window="closeSidebar()"
         x-on:livewire:navigated.window="closeSidebar()"
     >
-        @include('partials.holiday-notice')
+        @php
+            $holidayUser = auth()->user();
+            $holidayIsMember = $holidayUser && $holidayUser->role === \App\Models\User::ROLE_MEMBER;
+        @endphp
+        @if($holidayIsMember)
+            @include('partials.holiday-notice', [
+                'noticeKey' => 'nrapa-holiday-notice-2026-member',
+                'message' => 'Our offices will close on 18 December 2026 and reopen on 4 January 2027 — applications, endorsements and enquiries may still be submitted, but no processing, approvals or endorsements will be issued until we return in January.',
+                'dismissable' => false,
+            ])
+        @else
+            @include('partials.holiday-notice')
+        @endif
 
         {{-- Impersonation Banner --}}
         @if(session('impersonating_from'))
