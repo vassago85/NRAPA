@@ -761,5 +761,6 @@
                 </div>
             </div>
         </footer>
+        @include('partials.whatsapp-enquire', ['topic' => 'NRAPA membership'])
     </body>
 </html>

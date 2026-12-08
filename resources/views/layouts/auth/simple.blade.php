@@ -27,5 +27,6 @@
             </div>
         </div>
         @livewireScripts
+        @include('partials.whatsapp-enquire', ['topic' => 'NRAPA membership'])
     </body>
 </html>
