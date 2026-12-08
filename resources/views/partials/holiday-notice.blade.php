@@ -1,9 +1,10 @@
 @php
     use Illuminate\Support\Carbon;
 
-    // Office closes 18 Dec 2026 and reopens 4 Jan 2027. Hide the notice once
-    // we're back so this file can be left in place for next year.
-    $noticeEndsAt = Carbon::create(2027, 1, 5, 0, 0, 0, 'Africa/Johannesburg');
+    // Office closes 18 Dec 2026 and reopens 4 Jan 2027. The notice disappears
+    // at the start of 4 Jan so there is nothing stale on the site the morning
+    // we walk back in. Leave this file in place and it will stay dormant.
+    $noticeEndsAt = Carbon::create(2027, 1, 4, 0, 0, 0, 'Africa/Johannesburg');
     $showNotice = Carbon::now('Africa/Johannesburg')->lessThan($noticeEndsAt);
 
     $noticeKey = $noticeKey ?? 'nrapa-holiday-notice-2026';
