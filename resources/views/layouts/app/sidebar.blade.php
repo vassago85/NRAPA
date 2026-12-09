@@ -43,7 +43,9 @@
     >
         @php
             $holidayUser = auth()->user();
-            $holidayIsMember = $holidayUser && $holidayUser->role === \App\Models\User::ROLE_MEMBER;
+            $holidayIsMember = $holidayUser
+                && ($holidayUser->role === \App\Models\User::ROLE_MEMBER
+                    || \App\Helpers\SidebarMenu::isAdminInMemberMode());
         @endphp
         @if($holidayIsMember)
             @include('partials.holiday-notice', [
