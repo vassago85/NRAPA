@@ -75,19 +75,14 @@
             }
         }
         if (dismissable) {
-            try {
-                if (localStorage.getItem(@json($noticeKey)) === 'dismissed') {
-                    el.style.display = 'none';
-                    document.documentElement.style.setProperty('--holiday-notice-height', '0px');
-                    return;
-                }
-            } catch (e) {}
+            // Dismissal is page-local by design: close it now, but every page
+            // reload / return visit brings the notice back so the office-closed
+            // window isn't missable just because someone clicked the X once.
             var btn = el.querySelector('[data-holiday-dismiss]');
             if (btn) {
                 btn.addEventListener('click', function () {
                     el.style.display = 'none';
                     document.documentElement.style.setProperty('--holiday-notice-height', '0px');
-                    try { localStorage.setItem(@json($noticeKey), 'dismissed'); } catch (e) {}
                 });
             }
         }
